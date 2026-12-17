@@ -1,3 +1,5 @@
+import { cpSync, statSync } from "node:fs";
+import { dirname } from "node:path";
 import rss from "@11ty/eleventy-plugin-rss";
 import highlight from "@11ty/eleventy-plugin-syntaxhighlight";
 import { sections, termUrl } from "./lib/sections.js";
@@ -15,7 +17,17 @@ export default function (config) {
   });
   config.addPassthroughCopy({ "src/public": "/" });
   config.addPassthroughCopy("src/assets");
-  config.addPassthroughCopy("src/posts/**/*.{png,jpg,jpeg,webp,avif,gif,svg,css}");
+  // Copy only published bundles. A draft's images should not be public either.
+  config.addWatchTarget("src/posts/");
+  config.on("eleventy.after", ({ results }) => {
+    for (const { inputPath, outputPath } of results) {
+      if (!outputPath || !inputPath.endsWith("/index.md")) continue;
+      cpSync(dirname(inputPath), dirname(outputPath), {
+        recursive: true,
+        filter: path => statSync(path).isDirectory() || /\.(png|jpe?g|webp|avif|gif|svg|css)$/i.test(path)
+      });
+    }
+  });
   config.addCollection("sections", sections);
   config.addFilter("termUrl", termUrl);
   config.addFilter("localDate", (stamp, lang) => {
@@ -30,7 +42,7 @@ export default function (config) {
   config.addFilter("feedHtml", (html, base) => html.replace(/ (src|href)="([^"]+)"/g,
     (_, attr, path) => ' ' + attr + '="' + new URL(path, base).href + '"'));
   config.addFilter("searchIndex", posts => JSON.stringify(posts.map(post => ({
-    title: post.data.title, url: post.url, tags: post.data.tags,
+    title: post.data.title, url: post.url, tags: post.data.tags ?? [],
     content: post.content.replace(/<[^>]*>/g, " ").replace(/\s+/g, " ").trim()
   }))));
   config.addShortcode("tip", (zh, en) =>

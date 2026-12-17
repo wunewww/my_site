@@ -14,3 +14,4 @@
 /node_modules/
 *.log
 .vale.ini.local
+/_preview/
