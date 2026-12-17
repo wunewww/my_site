@@ -17,7 +17,8 @@ npm run dev
 | --- | --- |
 | `npm run build` | 清空并重新生成 `_site/`，排除草稿 |
 | `npm test` | 生产构建，检查链接、订阅源、搜索索引、旧网址和草稿 |
-| `npx wrangler dev --local` | 在本地模拟生产静态资源路由 |
+| `npm run local` | 在本地构建并预览当前代码的发布效果，排除草稿，默认访问 http://localhost:8787/ |
+| `npm run preview` | 将无草稿版本上传到 Cloudflare 生成远程预览链接，默认公开，不切换生产流量 |
 | `npm run deploy -- --dry-run` | 检查 Cloudflare 打包，不上传 |
 | `npm run deploy` | 使用已登录的 Cloudflare 账号发布到 `my-site` |
 

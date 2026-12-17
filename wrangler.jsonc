@@ -1,5 +1,6 @@
 {
   "name": "my-site",
+  "previews": {},
   "compatibility_date": "2026-10-12",
   "build": { "command": "npm run build" },
   "assets": {
