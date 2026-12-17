@@ -1,0 +1,36 @@
+article header { margin-bottom: 2.5rem; }
+article h1 { margin-bottom: .3em; }
+.tags { justify-content: start; margin: 2rem 0; }
+.prose { font: 18px/1.85 var(--serif); }
+.prose :is(h2,h3,h4,table,small,.hint) { font-family: system-ui, sans-serif; }
+.prose :is(h2,h3,h4) { margin-top: 2em; }
+.prose a { text-decoration: underline; text-decoration-thickness: 1px; }
+.prose img { max-width: 100%; height: auto; border-radius: 6px; }
+.prose blockquote { margin-inline: 0; border-left: 3px solid var(--accent); padding-left: 1em; color: var(--muted); }
+.prose hr { border: none; border-top: 1px solid var(--line); margin: 2rem auto; }
+.prose table { display: block; overflow-x: auto; border-collapse: collapse; font-size: .9rem; }
+.prose :is(th,td) { padding: .55em .8em; border: 1px solid var(--line); min-width: 7em; }
+.prose th { background: var(--surface); text-align: left; }
+code { font: .88em/1.65 ui-monospace, monospace; background: var(--surface); }
+pre { background: var(--surface); padding: 1em; overflow-x: auto; border-radius: 8px; }
+.token.keyword, .token.function { color: var(--accent); }
+.token.string, .token.number, .token.variable { color: var(--link); }
+.token.comment, .notice { color: var(--muted); }
+.term { cursor: help; text-decoration: underline dotted var(--accent); text-underline-offset: .25em; }
+.hint {
+  display: none;
+  position: fixed;
+  z-index: 1;
+  max-width: min(25rem, calc(100vw - 32px));
+  max-height: 42svh;
+  overflow: auto;
+  background: var(--ink);
+  color: var(--bg);
+  padding: .65rem .85rem;
+  border-radius: 8px;
+  font-size: .95rem;
+  line-height: 1.5;
+  text-align: left;
+}
+.term.open .hint { display: block; }
+@media (max-width: 600px) { .prose { font-size: 17px; } }

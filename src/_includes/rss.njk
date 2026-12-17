@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<rss version="2.0"><channel>
+<title>{{ ui.title | escape }}</title>
+<link>{{ site.origin }}{{ ui.root }}</link>
+<description>{{ ui.bio | escape }}</description>
+<language>{{ ui.locale }}</language>
+{% for post in section.posts %}
+{% set url = post.url | absoluteUrl(site.origin) %}
+<item>
+<title>{{ post.data.title | escape }}</title>
+<link>{{ url }}</link><guid>{{ url }}</guid>
+<pubDate>{{ post.data.published | dateToRfc822 }}</pubDate>
+<description>{{ post.content | feedHtml(url) | escape }}</description>
+</item>
+{% endfor %}
+</channel></rss>

@@ -1,0 +1,13 @@
+{% extends "base.njk" %}
+{% block main %}
+<article>
+  <header>
+    {% for name in categories %}<a href="{{ lang | termUrl('categories', name) }}">{{ name | escape }}</a>{% endfor %}
+    <h1>{% if draft %}[{{ ui.draft }}] {% endif %}{{ title | escape }}</h1>
+    <p class="muted">{{ ui.name }} · <time datetime="{{ published }}">{{ published | localDate(lang) }}</time></p>
+  </header>
+  <div class="prose">{{ content | safe }}</div>
+  <nav class="tags">{% for name in tags %}<a href="{{ lang | termUrl('tags', name) }}">#{{ name | escape }}</a>{% endfor %}</nav>
+  <a href="#top">{{ ui.back }} ↑</a>
+</article>
+{% endblock %}

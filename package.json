@@ -1,0 +1,23 @@
+{
+  "name": "uniu",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "dev": "eleventy --serve --output=_preview",
+    "local": "wrangler dev --local",
+    "preview": "wrangler preview",
+    "build": "node -e \"require('fs').rmSync('_site',{recursive:true,force:true})\" && eleventy",
+    "test": "npm run build && node --test",
+    "deploy": "wrangler deploy"
+  },
+  "devDependencies": {
+    "@11ty/eleventy": "^3.1.8",
+    "@11ty/eleventy-plugin-rss": "^3.1.0",
+    "@11ty/eleventy-plugin-syntaxhighlight": "^5.0.2",
+    "saxes": "^6.0.0",
+    "wrangler": "^4.175.0"
+  }
+}

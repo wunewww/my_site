@@ -1,0 +1,13 @@
+---
+permalink: /sitemap.xml
+eleventyExcludeFromCollections: true
+---
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+{% for entry in collections.sections %}
+  {% if entry.path.endsWith("/") %}<url><loc>{{ entry.path | absoluteUrl(site.origin) | escape }}</loc></url>{% endif %}
+  {% if entry.kind == "posts" %}
+    {% for post in entry.posts %}<url><loc>{{ post.url | absoluteUrl(site.origin) | escape }}</loc></url>{% endfor %}
+  {% endif %}
+{% endfor %}
+</urlset>

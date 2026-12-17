@@ -1,0 +1,102 @@
+:root {
+  color-scheme: light;
+  --bg: #eff1f5;
+  --surface: #fff;
+  --ink: #4c4f69;
+  --muted: #62657d;
+  --line: #d4d7e2;
+  --link: #195dcc;
+  --accent: #8839ef;
+  --serif: "Songti SC", "Noto Serif CJK SC", "Source Han Serif SC", Georgia, serif;
+  font-family: system-ui, "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme]) { color-scheme: dark; }
+}
+:root[data-theme="dark"] { color-scheme: dark; }
+@supports (color: light-dark(white, black)) {
+  :root {
+    --bg: light-dark(#eff1f5, #1e1e2e);
+    --surface: light-dark(#fff, #29293c);
+    --ink: light-dark(#4c4f69, #cdd6f4);
+    --muted: light-dark(#62657d, #a6adc8);
+    --line: light-dark(#d4d7e2, #414159);
+    --link: light-dark(#195dcc, #89b4fa);
+    --accent: light-dark(#8839ef, #cba6f7);
+  }
+}
+* { box-sizing: border-box; }
+body {
+  background: var(--bg);
+  color: var(--ink);
+  margin: 0 auto;
+  padding: 0 20px;
+  max-width: 960px;
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+a { color: var(--link); text-decoration: none; text-underline-offset: .25em; }
+a:hover, button:hover { color: var(--accent); }
+a:hover { text-decoration: underline; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+.skip { position: absolute; top: -8em; }
+.skip:focus { top: .25em; background: var(--surface); }
+.bar, nav, .heading, footer, .story {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+}
+.bar { padding: 1.8rem 0; }
+.bar a, .story, footer a { color: inherit; }
+.brand { font-size: 1.25rem; font-weight: 750; letter-spacing: .035em; }
+button, input { font: inherit; background: transparent; border: 0; color: inherit; }
+button { cursor: pointer; padding: 0; line-height: 1; min-height: 36px; min-width: 28px; }
+svg { width: 20px; height: 20px; stroke: currentColor; fill: none; stroke-width: 1.8; vertical-align: middle; }
+main, footer { width: 100%; max-width: 720px; margin-inline: auto; }
+main { flex: 1; padding: 2.5rem 0 5rem; }
+h1, h2, h3 { line-height: 1.4; text-wrap: pretty; }
+h1 { font-size: clamp(1.65rem, 4vw, 2.1rem); margin: .5em 0 .85em; }
+h2 { font-size: 1.35rem; }
+.profile { text-align: center; margin-bottom: 3.5rem; }
+.profile img { border-radius: 50%; object-fit: cover; box-shadow: 0 0 0 4px var(--surface); }
+.profile h1 { margin: .48em 0 .25em; font-size: 1.8rem; }
+.profile p { margin: .15em 0; }
+.muted, time, footer, small, .terms span { color: var(--muted); }
+.muted, .heading a, footer, time { font-size: .9rem; }
+.year { color: var(--accent); margin: 1.6em 0 .5em; }
+.story { padding: 1.05rem 0; border-top: 1px solid var(--line); font-size: 1.06rem; font-weight: 550; }
+.story:hover { text-decoration: none; }
+.story time { font-variant-numeric: tabular-nums; font-weight: 400; white-space: nowrap; }
+.terms, .tags { display: flex; gap: .8rem 1.2rem; flex-wrap: wrap; padding: 0; list-style: none; }
+.terms a { display: inline-block; padding: .4em 0; }
+.terms span { font-size: .8em; margin-left: .25em; }
+footer { border-top: 1px solid var(--line); padding: 1.4rem 0 2.3rem; }
+dialog {
+  width: min(620px, 94vw);
+  max-height: 75svh;
+  margin: 12svh auto auto;
+  background: var(--surface);
+  color: var(--ink);
+  border: none;
+  border-radius: 14px;
+  padding: 0 1.2rem;
+}
+dialog::backdrop { background: #11112570; }
+dialog .heading { position: sticky; top: 0; background: inherit; padding: 1rem 0; }
+dialog input { flex: 1; min-width: 0; }
+dialog button { font-size: 1.6rem; }
+#results:not(:empty) { padding-bottom: 1rem; }
+#results a { display: block; border-top: 1px solid var(--line); padding: .9rem 0; }
+#results small { display: block; margin-top: .3rem; }
+@media (max-width: 600px) {
+  .bar { flex-direction: column; gap: .5rem; padding: 1.25rem 0; }
+  .bar nav { gap: .35rem; width: 100%; font-size: .92rem; flex-wrap: wrap; }
+  main { padding: 1.5rem 0 3rem; }
+  .profile { margin-bottom: 2rem; }
+  .story { align-items: start; flex-direction: column; gap: .25rem; }
+  footer { font-size: .78rem; }
+}

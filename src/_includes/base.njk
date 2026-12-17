@@ -1,0 +1,58 @@
+{%- set ui = site[lang] -%}
+{%- set other = site.en if lang == "zh" else site.zh -%}
+{%- set heading = section.title if section else title -%}
+{%- if section -%}
+  {%- set alternate = other.root + (section.kindName or section.kind) + "/" if section.kind in ["posts","tags","categories","term"] else other.root -%}
+{%- else -%}
+  {%- set alternate = collections.all | translation(page.url) -%}
+{%- endif -%}
+<!doctype html>
+<html lang="{{ ui.locale }}" id="top">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% if heading %}{{ heading | escape }} · {% endif %}{{ ui.title }}</title>
+  <link rel="canonical" href="{{ page.url | absoluteUrl(site.origin) }}">
+  {% if alternate and section.kind != "term" and section.kind != "404" %}
+  <link rel="alternate" hreflang="{{ other.locale }}" href="{{ alternate | absoluteUrl(site.origin) }}">
+  {% endif %}
+  <link rel="alternate" type="application/rss+xml" href="{{ ui.root }}index.xml">
+  <link rel="icon" href="/favicon.ico">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <script src="/assets/theme.js"></script>
+  <link rel="stylesheet" href="/assets/base.css">
+  {% if not section %}<link rel="stylesheet" href="/assets/article.css">{% endif %}
+  {% if stylesheet %}<link rel="stylesheet" href="{{ stylesheet }}">{% endif %}
+  <script defer src="/assets/site.js"></script>
+</head>
+<body>
+  <a class="skip" href="#main">{{ ui.skip }}</a>
+  <header class="bar">
+    <a class="brand" href="{{ ui.root }}">{{ ui.title }}</a>
+    <nav>
+      {% for kind in ["posts","categories","tags"] %}
+        <a href="{{ ui.root }}{{ kind }}/">{{ ui[kind] }}</a>
+      {% endfor %}
+      <button hidden id="search" aria-label="{{ ui.search }}" title="{{ ui.search }}">
+        <svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="6.8"/><path d="m15 15 6 6"/></svg>
+      </button>
+      <button hidden id="theme" aria-label="{{ ui.theme }}" title="{{ ui.theme }}">
+        <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path fill="currentColor" d="M12 3a9 9 0 0 0 0 18Z"/></svg>
+      </button>
+      <a lang="{{ other.locale }}" href="{{ alternate or other.root }}">{{ ui.other }}</a>
+    </nav>
+  </header>
+  <main id="main">{% block main %}{% endblock %}</main>
+  <footer>
+    <span>© {{ buildYear }} {{ ui.name }} · <a rel="license" href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></span>
+    <a href="{{ ui.root }}index.xml">RSS</a>
+  </footer>
+  <dialog aria-label="{{ ui.search }}" data-index="{{ ui.root }}search.json" data-empty="{{ ui.empty }}" data-error="{{ ui.error }}">
+    <div class="heading">
+      <input type="search" autofocus aria-label="{{ ui.search }}" placeholder="{{ ui.placeholder }}">
+      <form method="dialog"><button aria-label="{{ ui.close }}">×</button></form>
+    </div>
+    <div id="results" aria-live="polite"></div>
+  </dialog>
+</body>
+</html>

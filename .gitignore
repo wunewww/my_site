@@ -1,7 +1,7 @@
-# Hugo build output and caches
-/public/
-/resources/
-/.hugo_build.lock
+/_site/
+/.wrangler/
+/.dev.vars
+/.env
 
 # Local editor and operating-system files
 .DS_Store
@@ -14,3 +14,4 @@
 /node_modules/
 *.log
 .vale.ini.local
+/_preview/

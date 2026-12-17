@@ -1,0 +1,37 @@
+{% extends "base.njk" %}
+{% block main %}
+{% if section.kind == "home" %}
+  <header class="profile">
+    <img src="/assets/img/avatar.webp" width="112" height="112" alt="{{ ui.name }}">
+    <h1>{{ ui.name }}</h1>
+    <p>{{ ui.headline }}</p>
+    <p class="muted">{{ ui.bio }}</p>
+  </header>
+  <div class="heading"><h2>{{ ui.recent }}</h2><a href="{{ ui.root }}posts/">{{ ui.more }} →</a></div>
+{% elif section.kind == "404" %}
+  <h1>404 · {{ ui.missing }}</h1><a href="{{ ui.root }}">{{ ui.home }} →</a>
+{% else %}
+  {% if section.kindName %}<a href="{{ ui.root }}{{ section.kindName }}/">{{ ui[section.kindName] }}</a>{% endif %}
+  <h1>{{ section.title | escape }}</h1>
+{% endif %}
+{% if section.terms %}
+  <ul class="terms">
+  {% for term in section.terms %}
+    <li><a href="{{ term.url }}">{{ term.name | escape }} <span>{{ term.count }}</span></a></li>
+  {% endfor %}
+  </ul>
+{% elif section.kind != "404" %}
+  {% set year = "" %}
+  {% for post in section.posts %}
+    {% if section.kind != "home" or loop.index <= 5 %}
+      {% set current = post.data.published.slice(0,4) %}
+      {% if section.kind != "home" and year != current %}<h2 class="year">{{ current }}</h2>{% endif %}
+      {% set year = current %}
+      <a class="story" href="{{ post.url }}">
+        <span>{% if post.data.draft %}[{{ ui.draft }}] {% endif %}{{ post.data.title | escape }}</span>
+        <time datetime="{{ post.data.published }}">{{ post.data.published.slice(0,10) }}</time>
+      </a>
+    {% endif %}
+  {% endfor %}
+{% endif %}
+{% endblock %}
