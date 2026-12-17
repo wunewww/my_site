@@ -1,0 +1,17 @@
+---
+pagination:
+  data: collections.sections
+  size: 1
+  alias: section
+permalink: "{{ section.path }}"
+eleventyExcludeFromCollections: true
+---
+{%- set lang = section.lang -%}
+{%- set ui = site[lang] -%}
+{%- if section.kind == "search" -%}
+{{ section.posts | searchIndex | safe }}
+{%- elif section.kind == "rss" -%}
+{% include "rss.njk" %}
+{%- else -%}
+{% include "listing.njk" %}
+{%- endif -%}
